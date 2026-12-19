@@ -2,8 +2,10 @@ import os
 import json
 import subprocess
 import re
+import copy
 from pathlib import Path
 from typing import List, Dict, Optional
+
 
 # --- CONFIGURATION ---
 # Add your GitHub token if you plan to extract from GitHub API later
@@ -105,7 +107,7 @@ def build_dataset(repo_paths: List[str], output_file: str = "kovgit_train.jsonl"
 
     # Example of how you would add a French sample manually for testing
     if all_samples:
-        test_sample = all_samples[0].copy()
+        test_sample = copy.deepcopy(all_samples[0])
         test_sample["messages"][1]["content"] = test_sample["messages"][1]["content"].replace("[LANG: EN]", "[LANG: FR]")
         test_sample["messages"][2]["content"] = "FR: " + test_sample["messages"][2]["content"]
         all_samples.append(test_sample)
@@ -118,8 +120,16 @@ def build_dataset(repo_paths: List[str], output_file: str = "kovgit_train.jsonl"
 
 if __name__ == "__main__":
     LOCAL_REPOS = [
-        "E:/projets_github/kiva-db/kiva-db", 
+        "E:/projets_github/kiva-db/kiva-db",
         "E:/projets_github/fait/lith",
         "E:/projets_github/nyxj",
+        "D:/kovgit/kovgit/repos/clap",
+        "D:/kovgit/kovgit/repos/serde",
+        "D:/kovgit/kovgit/repos/tokio",
+        "D:/kovgit/kovgit/repos/vite",
+        "D:/kovgit/kovgit/repos/fmt",
+        "D:/kovgit/kovgit/repos/flask",
+        "D:/kovgit/kovgit/repos/vscode",
+        "D:/kovgit/kovgit/repos/rust",
     ]
     build_dataset(LOCAL_REPOS)
