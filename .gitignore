@@ -11,7 +11,7 @@ env/
 target/
 **/*.rs.bk
 
-# --- AI Models & Datasets (Never push to GitHub) ---
+# --- AI Models & Datasets ---
 *.gguf
 *.bin
 *.safetensors
@@ -19,6 +19,7 @@ target/
 *.pth
 *.onnx
 *.jsonl
+repos/
 
 # --- IDEs & Editors ---
 .vscode/
@@ -29,4 +30,3 @@ target/
 # --- OS Files ---
 .DS_Store
 Thumbs.db
-repos/
